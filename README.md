@@ -29,19 +29,6 @@ The goal of this project is to analyze the sales data of Monday Coffee, a compan
     Identify top 3 city based on highest sales, return city name, total sale, total rent, total customers, estimated  coffee consumer
     
 
-## Recommendations
-After analyzing the data, the recommended top three cities for new store openings are:
-
-**City 1: Pune**  
-1. Average rent per customer is very low.  
-2. Highest total revenue.  
-3. Average sales per customer is also high.
-
-**City 2: Delhi**  
-1. Highest estimated coffee consumers at 7.7 million.  
-2. Highest total number of customers, which is 68.  
-3. Average rent per customer is 330 (still under 500).
-
 -- Monday Coffee -- Data Analysis 
 
 ##Solutions
@@ -66,11 +53,12 @@ SELECT
 	city_rank
 FROM city
 ORDER BY 2 DESC
+```
 
 -- -- Q.2
 -- Total Revenue from Coffee Sales
 -- What is the total revenue generated from coffee sales across all cities in the last quarter of 2023?
-
+```SQL
 
 SELECT 
 	SUM(total) as total_revenue
@@ -95,12 +83,12 @@ WHERE
 	EXTRACT(MONTH FROM sale_date) IN (9, 10, 11, 12)
 GROUP BY 1
 ORDER BY 2 DESC
-
+```
 
 -- Q.3
 -- Sales Count for Each Product
 -- How many units of each coffee product have been sold?
-
+```SQL
 SELECT 
 	p.product_name,
 	COUNT(s.sale_id) as total_orders
@@ -110,6 +98,7 @@ sales as s
 ON s.product_id = p.product_id
 GROUP BY 1
 ORDER BY 2 DESC
+```
 
 -- Q.4
 -- Average Sales Amount per City
@@ -117,7 +106,7 @@ ORDER BY 2 DESC
 
 -- city abd total sale
 -- no cx in each these city
-
+```SQL
 
 SELECT 
 	ci.city_name,
@@ -135,12 +124,13 @@ JOIN city as ci
 ON ci.city_id = c.city_id
 GROUP BY 1
 ORDER BY 2 DESC
-
+```
 
 
 -- -- Q5
 -- Top Selling Products by City
 -- What are the top 3 selling products in each city based on sales volume?
+```SQL
 
 SELECT * 
 FROM -- table
@@ -161,12 +151,13 @@ FROM -- table
 	-- ORDER BY 1, 3 DESC
 ) as t1
 WHERE rank <= 3
-
+```
 
 -- Q.6
 -- Monthly Sales Growth
 -- Sales growth rate: Calculate the percentage growth (or decline) in sales over different time periods (monthly)
 -- by each city
+```SQL
 
 WITH
 monthly_sales
@@ -211,12 +202,12 @@ SELECT
 FROM growth_ratio
 WHERE 
 	last_month_sale IS NOT NULL	
-
+```
 
 -- Q.7
 -- Market Potential Analysis
 -- Identify top 3 city based on highest sales, return city name, total sale, total rent, total customers, estimated coffee consumer
-
+```SQL
 
 
 WITH city_table
@@ -263,7 +254,7 @@ FROM city_rent as cr
 JOIN city_table as ct
 ON cr.city_name = ct.city_name
 ORDER BY 2 DESC
-
+```
 /*
 -- Recomendation
 City 1: Pune
